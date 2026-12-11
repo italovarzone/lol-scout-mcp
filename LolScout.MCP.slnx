@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LolScout.MCP/LolScout.MCP.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LolScout.MCP.Tests/LolScout.MCP.Tests.csproj" />
+  </Folder>
+</Solution>

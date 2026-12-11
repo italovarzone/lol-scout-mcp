@@ -1,0 +1,14 @@
+**/bin
+**/obj
+**/.vs
+**/.vscode
+**/.idea
+**/*.user
+**/.env
+**/.git
+**/.gitignore
+**/Dockerfile*
+**/docker-compose*
+tests/
+deploy/
+README.md
