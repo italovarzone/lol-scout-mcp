@@ -100,6 +100,16 @@ o deploy por SSH, igual ao EstetyCloud.MCP.
 
 ### 1. No servidor (uma vez)
 
+Jeito mais fácil: uma linha só. O script pergunta a chave da Riot, o seu Riot ID e o domínio,
+gera o token, sobe o container, configura nginx + HTTPS e mostra a URL do conector. Para trocar a
+chave da Riot quando vencer, rode a mesma linha de novo.
+
+```bash
+curl -sL https://raw.githubusercontent.com/italovarzone/lol-scout-mcp/main/deploy/instalar.sh | sudo bash
+```
+
+Passo a passo manual, se preferir:
+
 ```bash
 sudo mkdir -p /opt/lol-scout-mcp && cd /opt/lol-scout-mcp
 # copie deploy/docker-compose.yml e deploy/.env.example deste repositório para cá
