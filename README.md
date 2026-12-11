@@ -179,3 +179,7 @@ Depois é só mandar o print: *"faz o scout dessa partida"*.
 LoL Scout MCP não é endossado pela Riot Games e não reflete as opiniões da Riot Games ou de qualquer
 pessoa oficialmente envolvida na produção ou gestão das propriedades da Riot Games. Riot Games e todas
 as propriedades associadas são marcas comerciais ou registradas da Riot Games, Inc.
+
+## Skill do Claude
+
+`skill/lol-scout-partida/SKILL.md` é a skill `/lol-scout-partida` que usa este conector primeiro (OP.GG como plano B). No claude.ai, substitua a skill antiga enviando `skill/lol-scout-partida.zip`.
