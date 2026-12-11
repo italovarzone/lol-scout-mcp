@@ -136,7 +136,7 @@ public sealed class McpServidorTests : IDisposable
     public async Task Riot_txt_responde_o_codigo_sem_token()
     {
         string corpo = await _app.CreateClient().GetStringAsync("/riot.txt");
-        Assert.Equal("f9b461f9-e81a-4dc0-b119-ada12bb847e5", corpo);
+        Assert.Equal("6ba0fd9f-e436-4ca7-aaf5-cb236f66ad2e", corpo);
     }
 
     [Fact]
