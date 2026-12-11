@@ -85,6 +85,9 @@ app.Use(async (ctx, next) =>
     await next(ctx);
 });
 
+// Verificação de propriedade do portal da Riot (público, sem token).
+app.MapGet("/riot.txt", (IOptions<RiotOptions> o) =>
+    string.IsNullOrWhiteSpace(o.Value.CodigoVerificacao) ? Results.NotFound() : Results.Text(o.Value.CodigoVerificacao.Trim()));
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapGet("/", () => Results.Text("lol-scout-mcp: endpoint MCP em /mcp"));
 app.MapMcp("/mcp");

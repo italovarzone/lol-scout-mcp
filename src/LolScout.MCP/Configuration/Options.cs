@@ -30,6 +30,12 @@ public sealed class RiotOptions
     /// <summary>Timeout de cada requisição HTTP à Riot (segundos).</summary>
     public int TimeoutSegundos { get; set; } = 15;
 
+    /// <summary>
+    /// Código de verificação do portal de desenvolvedores da Riot, servido em /riot.txt
+    /// (a Riot confere esse arquivo ao analisar o pedido de chave).
+    /// </summary>
+    public string? CodigoVerificacao { get; set; }
+
     /// <summary>Idioma do Data Dragon (nomes de campeões, feitiços e runas).</summary>
     public string Idioma { get; set; } = "pt_BR";
 }

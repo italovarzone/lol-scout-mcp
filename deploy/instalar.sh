@@ -41,6 +41,10 @@ RIOTID="$(pergunta "Seu Riot ID (Nome#TAG)" "$RIOTID_ATUAL" "$RIOTID_ATUAL")"
 DOMINIO="$(pergunta "Domínio" "$DOMINIO_ATUAL" "$DOMINIO_ATUAL")"
 [ -n "$CHAVE" ] || { vermelho "A chave da Riot é obrigatória."; exit 1; }
 case "$CHAVE" in RGAPI-*) ;; *) amarelo "Atenção: a chave normalmente começa com RGAPI-.";; esac
+if [ -n "$TOKEN" ]; then
+  NOVO="$(pergunta "Gerar um token de acesso novo? (s/N)" "n" "não")"
+  case "$NOVO" in s|S|sim|SIM) TOKEN="";; esac
+fi
 [ -n "$TOKEN" ] || TOKEN="$(openssl rand -hex 16 2>/dev/null || head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')"
 
 cat > .env <<ENV

@@ -133,6 +133,13 @@ public sealed class McpServidorTests : IDisposable
     }
 
     [Fact]
+    public async Task Riot_txt_responde_o_codigo_sem_token()
+    {
+        string corpo = await _app.CreateClient().GetStringAsync("/riot.txt");
+        Assert.Equal("f9b461f9-e81a-4dc0-b119-ada12bb847e5", corpo);
+    }
+
+    [Fact]
     public async Task Health_responde_sem_token()
     {
         HttpResponseMessage r = await _app.CreateClient().GetAsync("/health");
