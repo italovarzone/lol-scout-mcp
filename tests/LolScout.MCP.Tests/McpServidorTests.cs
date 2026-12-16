@@ -140,6 +140,16 @@ public sealed class McpServidorTests : IDisposable
     }
 
     [Fact]
+    public async Task Pagina_inicial_em_ingles_com_aviso_legal()
+    {
+        HttpResponseMessage r = await _app.CreateClient().GetAsync("/");
+        Assert.Equal("text/html", r.Content.Headers.ContentType?.MediaType);
+        string html = await r.Content.ReadAsStringAsync();
+        Assert.Contains("LoL Scout MCP isn't endorsed by Riot Games", html);
+        Assert.Contains("spectator-v5", html);
+    }
+
+    [Fact]
     public async Task Health_responde_sem_token()
     {
         HttpResponseMessage r = await _app.CreateClient().GetAsync("/health");

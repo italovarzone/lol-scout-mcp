@@ -89,7 +89,12 @@ app.Use(async (ctx, next) =>
 app.MapGet("/riot.txt", (IOptions<RiotOptions> o) =>
     string.IsNullOrWhiteSpace(o.Value.CodigoVerificacao) ? Results.NotFound() : Results.Text(o.Value.CodigoVerificacao.Trim()));
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
-app.MapGet("/", () => Results.Text("lol-scout-mcp: endpoint MCP em /mcp"));
+// Página pública que explica o produto (usada na análise do pedido de chave da Riot).
+string paginaInicial;
+using (var stream = typeof(Program).Assembly.GetManifestResourceStream("Pagina.index.html")!)
+using (var leitor = new StreamReader(stream))
+    paginaInicial = leitor.ReadToEnd();
+app.MapGet("/", () => Results.Content(paginaInicial, "text/html; charset=utf-8"));
 app.MapMcp("/mcp");
 
 await app.RunAsync();

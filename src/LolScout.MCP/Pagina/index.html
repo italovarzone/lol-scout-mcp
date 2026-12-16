@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoL Scout MCP</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #1d1f24; --muted: #5b616e; --bg: #f7f7f5; --card: #fff; --line: #e3e3df; --accent: #b4232c; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #e9e9e6; --muted: #a4a8b1; --bg: #15161a; --card: #1d1f24; --line: #2c2f36; --accent: #e5555d; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: 2rem; margin: 0 0 4px; }
+    .tag { color: var(--muted); margin: 0 0 32px; }
+    h2 { font-size: 1.1rem; margin: 32px 0 8px; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 24px 16px; margin-bottom: 16px; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin: 4px 0; }
+    code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+    a { color: var(--accent); }
+    .legal { color: var(--muted); font-size: 0.85rem; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>LoL Scout MCP</h1>
+  <p class="tag">A personal, non-commercial League of Legends scouting tool for my own games.</p>
+
+  <section>
+    <h2>What it does</h2>
+    <p>
+      LoL Scout MCP is a small private server that connects my AI assistant (Claude) to the
+      Riot Games API through the <a href="https://modelcontextprotocol.io">Model Context Protocol</a>.
+      When I am on the loading screen, I ask the assistant to scout my game. It finds my current
+      game and, for the 10 players in it, summarizes:
+    </p>
+    <ul>
+      <li>current rank and season record;</li>
+      <li>recent results and current win or loss streak;</li>
+      <li>mastery and recent performance on the champion they picked.</li>
+    </ul>
+    <p>I use this summary to plan my lane and the early game. I also use it to review my own past matches.</p>
+  </section>
+
+  <section>
+    <h2>Riot APIs used</h2>
+    <ul>
+      <li><code>account-v1</code>: resolve a Riot ID to a PUUID</li>
+      <li><code>spectator-v5</code>: find my current game</li>
+      <li><code>league-v4</code>: rank of each player</li>
+      <li><code>champion-mastery-v4</code>: champion mastery</li>
+      <li><code>match-v5</code>: the last few matches of each player</li>
+      <li><code>summoner-v4</code>, <code>clash-v1</code>, <code>lol-challenges-v1</code>, <code>lol-status-v4</code>, <code>champion-v3</code> and Data Dragon, for profile and static data</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Access and data</h2>
+    <ul>
+      <li><strong>Private:</strong> the endpoint requires a secret access token. It is used only by me; it is not a public website or service.</li>
+      <li><strong>No storage:</strong> API responses are kept only in a short-lived in-memory cache to stay within rate limits. Nothing is written to a database, sold or shared.</li>
+      <li><strong>Rate limits:</strong> requests are queued to respect the application rate limit and <code>Retry-After</code> headers.</li>
+      <li><strong>No game modification:</strong> it only reads public match data from the official API. It does not interact with the game client.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Source code</h2>
+    <p><a href="https://github.com/italovarzone/lol-scout-mcp">github.com/italovarzone/lol-scout-mcp</a></p>
+  </section>
+
+  <p class="legal">
+    LoL Scout MCP isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games
+    or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all
+    associated properties are trademarks or registered trademarks of Riot Games, Inc.
+  </p>
+</main>
+</body>
+</html>
